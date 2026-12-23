@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCoaching — Pixel Animation Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #1C1A17;
+  color: #F0EAE0;
+  font-family: 'IBM Plex Mono', monospace;
+  padding: 3rem 2rem;
+}
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8C4A2F;
+  margin-bottom: 0.25rem;
+}
+.subtitle {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: rgba(160,148,132,0.4);
+  margin-bottom: 3rem;
+}
+
+.concepts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.concept {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.concept-label {
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(160,148,132,0.4);
+}
+.concept-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F0EAE0;
+  margin-top: 0.2rem;
+}
+.concept-desc {
+  font-size: 0.56rem;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: rgba(160,148,132,0.6);
+}
+
+.stage {
+  background: #141210;
+  border: 1px solid rgba(140,74,47,0.2);
+  aspect-ratio: 1;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── CONCEPT A: PIXEL DISSOLVE ── */
+.pixel-canvas {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.pixel-runner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  grid-template-rows: repeat(14, 1fr);
+  gap: 1px;
+}
+
+.px {
+  background: #C47A5A;
+  border-radius: 1px;
+  animation: pixelFade var(--dur, 2s) var(--delay, 0s) ease-in-out infinite alternate;
+}
+
+.px.off { background: transparent; }
+.px.dim { background: rgba(196,122,90,0.25); }
+
+@keyframes pixelFade {
+  0%   { opacity: 1; transform: scale(1); }
+  40%  { opacity: 0.3; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+/* The "X" letter in pixels */
+.x-text {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: #C47A5A;
+  letter-spacing: -0.05em;
+  animation: xPulse 2s ease-in-out infinite;
+}
+@keyframes xPulse {
+  0%,100% { opacity: 0.1; }
+  50%      { opacity: 0.9; }
+}
+
+/* pixel blocks arranged as runner silhouette */
+.pixel-silhouette {
+  display: grid;
+  grid-template-columns: repeat(10, 10px);
+  grid-template-rows: repeat(14, 10px);
+  gap: 1px;
+}
+.ps { width:10px; height:10px; }
+.ps.on {
+  background: #C47A5A;
+  animation: dissolve 0.3s linear calc(var(--i, 0) * 0.04s) infinite alternate;
+}
+.ps.off { background: transparent; }
+@keyframes dissolve {
+  0%   { opacity: 1; background: #C47A5A; }
+  50%  { opacity: 0.6; background: #8C4A2F; }
+  100% { opacity: 0; background: transparent; }
+}
+
+/* ── CONCEPT B: HALFTONE RING ── */
+.halftone-wrap {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.halftone-ring {
+  position: absolute; inset: 0;
+}
+
+.dot-grid {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: repeat(16, 10px);
+  grid-template-rows: repeat(16, 10px);
+}
+.dot {
+  border-radius: 50%;
+  background: #C47A5A;
+  animation: dotPulse 1.8s ease-in-out calc(var(--d, 0) * 0.05s) infinite alternate;
+  transform-origin: center;
+}
+@keyframes dotPulse {
+  0%   { transform: scale(0.2); opacity: 0.15; }
+  100% { transform: scale(1);   opacity: 0.9;  }
+}
+
+.halftone-x {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(196,122,90,0.6);
+  letter-spacing: -0.05em;
+  animation: strokePulse 2.5s ease-in-out infinite;
+}
+@keyframes strokePulse {
+  0%,100% { -webkit-text-stroke-color: rgba(196,122,90,0.2); }
+  50%     { -webkit-text-stroke-color: rgba(196,122,90,0.9); }
+}
+
+/* ── CONCEPT C: GLITCH / DATA SCAN ── */
+.glitch-wrap {
+  position: relative;
+  width: 140px;
+  text-align: center;
+}
+
+.glitch-x {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 8rem;
+  font-weight: 700;
+  color: #C47A5A;
+  line-height: 1;
+  position: relative;
+  display: inline-block;
+  animation: glitchMain 3s ease-in-out infinite;
+}
+
+.glitch-x::before, .glitch-x::after {
+  content: 'X';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+}
+.glitch-x::before {
+  color: #5A8CA4;
+  animation: glitchA 3s ease-in-out infinite;
+  clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+}
+.glitch-x::after {
+  color: #8C4A2F;
+  animation: glitchB 3s ease-in-out infinite;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+}
+
+@keyframes glitchMain {
+  0%,90%,100% { transform: translate(0); }
+  91%  { transform: translate(-2px, 1px); }
+  92%  { transform: translate(2px, -1px); }
+  93%  { transform: translate(0, 2px); }
+  94%  { transform: translate(-1px, 0); }
+}
+@keyframes glitchA {
+  0%,88%,100% { transform: translate(0); opacity: 0; }
+  89%  { transform: translate(-4px, 0); opacity: 0.8; }
+  91%  { transform: translate(4px, 0); opacity: 0.6; }
+  93%  { opacity: 0; }
+}
+@keyframes glitchB {
+  0%,88%,100% { transform: translate(0); opacity: 0; }
+  90%  { transform: translate(3px, 0); opacity: 0.7; }
+  92%  { transform: translate(-3px, 0); opacity: 0.5; }
+  93%  { opacity: 0; }
+}
+
+.glitch-data {
+  font-size: 0.48rem;
+  letter-spacing: 0.1em;
+  color: rgba(196,122,90,0.45);
+  line-height: 1.8;
+  text-align: left;
+  margin-top: 0.5rem;
+}
+
+.glitch-scanline {
+  position: absolute;
+  left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(196,122,90,0.5), transparent);
+  animation: scanDown 2.5s linear infinite;
+}
+@keyframes scanDown {
+  0%   { top: 0; opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:1; }
+  100% { top: 100%; opacity:0; }
+}
+
+.note-box {
+  margin-top: 3rem;
+  border: 1px solid rgba(140,74,47,0.2);
+  padding: 1.5rem;
+  background: rgba(140,74,47,0.05);
+}
+.note-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C47A5A;
+  margin-bottom: 0.75rem;
+}
+.note-text {
+  font-size: 0.56rem;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: rgba(160,148,132,0.6);
+}
+
+@media(max-width: 600px) {
+  .concepts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<h1>XCoaching // Pixel Animation Concepts</h1>
+<p class="subtitle">Three directions for the animated logo / brand graphic — review and pick a favorite</p>
+
+<div class="concepts">
+
+  <!-- CONCEPT A: PIXEL DISSOLVE -->
+  <div class="concept">
+    <div class="stage">
+      <div class="glitch-scanline"></div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; position:relative; z-index:1;">
+        <!-- 10x14 grid runner silhouette approximation -->
+        <canvas id="canvasA" width="110" height="154" style="image-rendering:pixelated;"></canvas>
+      </div>
+    </div>
+    <div>
+      <p class="concept-label">Concept A</p>
+      <p class="concept-name">Pixel Dissolve</p>
+      <p class="concept-desc">A runner silhouette built from pixels that continuously dissolve — each block fades and reforms at random, like corrupted data resolving into form. Loops forever. Very Strava-data-meets-glitch-art.</p>
+    </div>
+  </div>
+
+  <!-- CONCEPT B: HALFTONE DOTS -->
+  <div class="concept">
+    <div class="stage">
+      <canvas id="canvasB" width="180" height="180" style="image-rendering:pixelated;"></canvas>
+    </div>
+    <div>
+      <p class="concept-label">Concept B</p>
+      <p class="concept-name">Halftone Pulse</p>
+      <p class="concept-desc">The X logo mark formed from a halftone dot grid — dots near the center are large, fading outward like a print screen. They pulse in a wave, like a heart rate or pace readout. Warm, editorial, tactile.</p>
+    </div>
+  </div>
+
+  <!-- CONCEPT C: GLITCH -->
+  <div class="concept">
+    <div class="stage">
+      <div class="glitch-scanline"></div>
+      <div style="position:relative; z-index:1; text-align:center;">
+        <div class="glitch-x">X</div>
+        <div class="glitch-data">
+          ATHLETE_ID: XS_001<br>
+          PACE: 4:33/mi<br>
+          LAP_1: 59.87<br>
+          STATUS: ACTIVE
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="concept-label">Concept C</p>
+      <p class="concept-name">Data Glitch</p>
+      <p class="concept-desc">The X letterform with periodic RGB glitch slices and a scanline — like an athlete's data feed momentarily corrupting. Clean 99% of the time, then a quick glitch burst every few seconds. High-tech, memorable.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="note-box">
+  <p class="note-title">Next Steps</p>
+  <p class="note-text">
+    Once a direction is chosen, we'd apply it to the site in three places:<br><br>
+    1. NAV LOGO — small animated version of the X mark (16×16 or 24×24 pixel grid), plays on page load then idles<br>
+    2. HERO SECTION — larger version behind or overlaid on Xian's photo, adds the data-art aesthetic from the Pinterest refs<br>
+    3. LOADING / TRANSITION — brief animation between page sections as a micro-delight<br><br>
+    For the actual GIF/logo file: we'd export as a looping WebP or GIF (under 200KB), or as an inline SVG animation for the web. If Xian wants a photo-based version (actual running photo → pixelated), send a photo and we can process it.
+  </p>
+</div>
+
+<script>
+// ── CANVAS A: Pixel runner silhouette ──
+const A = document.getElementById('canvasA');
+const ctx = A.getContext('2d');
+const COLS = 11, ROWS = 14, SZ = 9, GAP = 1;
+
+// rough runner silhouette (1 = filled)
+const silhouette = [
+  [0,0,0,1,1,1,0,0,0,0,0],
+  [0,0,1,1,1,1,1,0,0,0,0],
+  [0,0,0,1,1,1,0,0,0,0,0],
+  [0,0,1,1,1,1,0,0,0,0,0],
+  [0,1,1,1,1,1,1,0,0,0,0],
+  [0,0,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,1,0,1,0,0,0,0],
+  [0,0,1,1,0,0,0,1,0,0,0],
+  [0,1,1,0,0,0,0,0,1,0,0],
+  [0,1,0,0,0,0,0,0,0,1,0],
+  [1,1,0,0,0,0,0,0,1,1,0],
+  [1,0,0,0,0,0,0,0,0,1,0],
+  [1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0],
+];
+
+// opacity per pixel, randomized
+const opacities = silhouette.map(row => row.map(v => v ? Math.random() : 0));
+const speeds    = silhouette.map(row => row.map(() => 0.5 + Math.random() * 1.5));
+const phases    = silhouette.map(row => row.map(() => Math.random() * Math.PI * 2));
+
+function drawA(t) {
+  ctx.clearRect(0, 0, A.width, A.height);
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (!silhouette[r][c]) continue;
+      const alpha = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(t * speeds[r][c] + phases[r][c]));
+      ctx.fillStyle = `rgba(196,122,90,${alpha.toFixed(2)})`;
+      ctx.fillRect(c * (SZ + GAP), r * (SZ + GAP), SZ, SZ);
+    }
+  }
+  requestAnimationFrame(ts => drawA(ts * 0.001));
+}
+drawA(0);
+
+// ── CANVAS B: Halftone X ──
+const B = document.getElementById('canvasB');
+const bctx = B.getContext('2d');
+const bW = 180, bH = 180;
+const dotSpacing = 12;
+const cols2 = Math.ceil(bW / dotSpacing);
+const rows2 = Math.ceil(bH / dotSpacing);
+const dotPhases = [];
+const dotIsX = [];
+
+// pre-render X shape to offscreen to determine which dots are inside the X
+const off = document.createElement('canvas');
+off.width = bW; off.height = bH;
+const offCtx = off.getContext('2d');
+offCtx.fillStyle = 'white';
+offCtx.font = `bold 160px 'Barlow Condensed', sans-serif`;
+offCtx.textAlign = 'center';
+offCtx.textBaseline = 'middle';
+offCtx.fillText('X', bW/2, bH/2 + 8);
+const imgData = offCtx.getImageData(0, 0, bW, bH).data;
+
+for (let r = 0; r < rows2; r++) {
+  dotPhases.push([]);
+  dotIsX.push([]);
+  for (let c = 0; c < cols2; c++) {
+    dotPhases[r].push(Math.random() * Math.PI * 2);
+    const px = Math.round(c * dotSpacing + dotSpacing/2);
+    const py = Math.round(r * dotSpacing + dotSpacing/2);
+    const idx = (py * bW + px) * 4;
+    dotIsX[r].push(imgData[idx] > 128);
+  }
+}
+
+function drawB(t) {
+  bctx.clearRect(0, 0, bW, bH);
+  for (let r = 0; r < rows2; r++) {
+    for (let c = 0; c < cols2; c++) {
+      const isX = dotIsX[r][c];
+      const wave = 0.5 + 0.5 * Math.sin(t * 1.5 + dotPhases[r][c]);
+      const maxR = isX ? 5 : 1.5;
+      const minR = isX ? 1.5 : 0.3;
+      const radius = minR + (maxR - minR) * wave;
+      const alpha  = isX ? (0.4 + 0.6 * wave) : (0.05 + 0.1 * wave);
+      bctx.beginPath();
+      bctx.arc(c * dotSpacing + dotSpacing/2, r * dotSpacing + dotSpacing/2, radius, 0, Math.PI * 2);
+      bctx.fillStyle = isX
+        ? `rgba(196,122,90,${alpha.toFixed(2)})`
+        : `rgba(140,74,47,${alpha.toFixed(2)})`;
+      bctx.fill();
+    }
+  }
+  requestAnimationFrame(ts => drawB(ts * 0.001));
+}
+drawB(0);
+</script>
+</body>
+</html>

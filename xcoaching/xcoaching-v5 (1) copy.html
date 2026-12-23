@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCoaching — Xian Shively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #07090D;
+  --cobalt:    #3B4B8C;
+  --cobalt-lt: #6673B6;
+  --pink:      #D8406A;
+  --cream:     #F2EDE8;
+  --navy:      #151826;
+  --dust:      #9DA3BB;
+  --wire:      rgba(59,75,140,0.28);
+  --wire-lt:   rgba(157,163,187,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--cream);
+  font-family:'IBM Plex Mono',monospace;font-weight:300;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(59,75,140,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,75,140,0.04) 1px,transparent 1px);
+  background-size:8px 8px;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:52px;
+  background:rgba(7,9,13,0.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--wire);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-mark{
+  height:34px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-logo-mark img{
+  height:34px;width:auto;
+  image-rendering:pixelated;
+  filter:invert(1);
+  mix-blend-mode:screen;
+}
+.nav-logo-text{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.05rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cream);
+}
+.nav-logo-text span{color:var(--cobalt-lt);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--dust);text-decoration:none;transition:color 0.15s;
+}
+.nav-links a:hover{color:var(--cream);}
+.nav-cta{
+  font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:#fff;background:var(--pink);
+  text-decoration:none;padding:0.5rem 1.2rem;
+  border:1px solid var(--pink);transition:all 0.15s;
+}
+.nav-cta:hover{background:#fff;border-color:#fff;color:var(--pink);}
+
+/* HERO */
+#hero{
+  position:relative;width:100%;min-height:100vh;min-height:100svh;
+  display:flex;align-items:flex-end;
+}
+.hero-photo{position:absolute;inset:0;overflow:hidden;}
+.hero-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:62% center;
+  display:block;image-rendering:auto;
+}
+.hero-photo::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,
+      rgba(7,9,13,0.0)  0%,
+      rgba(7,9,13,0.18) 38%,
+      rgba(7,9,13,0.72) 65%,
+      rgba(7,9,13,0.92) 100%),
+    linear-gradient(0deg,
+      rgba(7,9,13,0.75) 0%,transparent 55%);
+}
+
+/* scanline */
+.scanline{
+  position:absolute;left:0;right:0;height:1px;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(102,115,182,0.55),transparent);
+  animation:scanAnim 5s linear infinite;
+}
+@keyframes scanAnim{
+  0%{top:52px;opacity:0}5%{opacity:1}93%{opacity:0.8}100%{top:100%;opacity:0}
+}
+
+/* Sfera tick marks */
+.ticks{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.tk{position:absolute;background:rgba(157,163,187,0.3);}
+.tk.v{width:1px;height:12px;}
+.tk.h{width:12px;height:1px;}
+
+/* data readouts */
+.dr{
+  position:absolute;z-index:3;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.48rem;letter-spacing:0.1em;line-height:2.1;
+  color:rgba(157,163,187,0.45);
+  white-space:pre;
+}
+.dr-tl{top:5rem;left:2.5rem;}
+.dr-tr{top:5rem;right:2.5rem;text-align:right;}
+.dr-br{bottom:3.5rem;right:2.5rem;text-align:right;}
+
+/* hero content */
+.hero-content{
+  position:relative;z-index:3;
+  padding:7rem 2.5rem 5rem;max-width:640px;
+  margin-left:auto;text-align:right;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;justify-content:flex-end;
+}
+.ey-line{width:22px;height:1px;background:var(--pink);}
+.ey-txt{font-size:0.58rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--pink);}
+
+h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(5.5rem,10.5vw,12rem);
+  font-weight:900;line-height:0.86;
+  letter-spacing:-0.01em;text-transform:uppercase;
+  color:var(--cream);margin-bottom:1.5rem;
+}
+h1 em{font-style:italic;font-weight:700;color:var(--cobalt-lt);display:block;}
+
+.hero-sub{
+  font-size:0.78rem;line-height:1.85;
+  color:rgba(157,163,187,0.8);max-width:380px;margin-bottom:2rem;margin-left:auto;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;justify-content:flex-end;}
+.btn-p{
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:#fff;background:var(--pink);text-decoration:none;
+  padding:0.8rem 1.7rem;border:1px solid var(--pink);
+  display:inline-block;transition:all 0.15s;
+}
+.btn-p:hover{background:#fff;border-color:#fff;color:var(--pink);}
+.btn-g{
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream);background:transparent;text-decoration:none;
+  padding:0.8rem 1.7rem;border:1px solid rgba(157,163,187,0.3);
+  display:inline-block;transition:all 0.15s;
+}
+.btn-g:hover{border-color:var(--cream);}
+
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+}
+.scroll-line{
+  width:1px;height:36px;
+  background:linear-gradient(transparent,rgba(157,163,187,0.4));
+  animation:sPulse 2s ease-in-out infinite;
+}
+@keyframes sPulse{0%,100%{opacity:0.25}50%{opacity:1}}
+.scroll-lbl{font-size:0.42rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(157,163,187,0.3);}
+
+/* TICKER */
+.ticker{
+  background:var(--pink);overflow:hidden;padding:0.68rem 0;
+  border-top:1px solid rgba(216,64,106,0.6);
+  border-bottom:1px solid rgba(216,64,106,0.6);
+  position:relative;z-index:1;
+}
+.ticker-track{display:flex;white-space:nowrap;animation:tickAnim 26s linear infinite;}
+.ti{
+  font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(242,237,232,0.72);padding:0 2.2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.ti::before{content:'◆';font-size:0.35rem;color:var(--pink);opacity:0.85;}
+@keyframes tickAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.sec{padding:6rem 2.5rem;position:relative;z-index:1;}
+.sec-inner{max-width:1180px;margin:0 auto;}
+.sec-hd{
+  display:flex;align-items:baseline;gap:1rem;
+  margin-bottom:3.5rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--wire);
+}
+.sec-idx{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem;font-weight:700;
+  color:var(--cobalt-lt);letter-spacing:0.2em;
+  flex-shrink:0;
+}
+.sec-ttl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(2.8rem,5vw,5.5rem);
+  font-weight:900;text-transform:uppercase;line-height:0.88;
+  color:var(--cream);letter-spacing:-0.01em;flex:1;
+}
+.sec-ttl em{font-style:italic;font-weight:700;color:var(--cobalt-lt);}
+.sec-meta{
+  font-size:0.48rem;letter-spacing:0.12em;line-height:2;
+  color:var(--dust);opacity:0.4;text-align:right;max-width:150px;
+}
+
+/* ABOUT */
+#about{background:var(--ink);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.about-left{display:flex;flex-direction:column;}
+.about-right{display:flex;flex-direction:column;gap:0;}
+.about-photo{position:relative;overflow:hidden;flex:1;min-height:320px;background:none;}
+.bio{font-size:0.88rem;line-height:1.9;color:rgba(157,163,187,0.78);margin-bottom:1.2rem;}
+.bio strong{color:var(--cream);font-weight:400;}
+
+.dt{border:1px solid var(--wire);margin-top:2.5rem;}
+.dt-hd{
+  display:grid;grid-template-columns:1fr 90px 130px;
+  padding:0.5rem 1rem;background:rgba(59,75,140,0.14);
+  border-bottom:1px solid var(--wire);
+}
+.dt-hd span{font-size:0.46rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(157,163,187,0.35);}
+.dt-r{
+  display:grid;grid-template-columns:1fr 90px 130px;
+  padding:0.72rem 1rem;border-bottom:1px solid rgba(59,75,140,0.1);
+  align-items:center;transition:background 0.12s;
+}
+.dt-r:last-child{border-bottom:none;}
+.dt-r:hover{background:rgba(59,75,140,0.1);}
+.dt-ev{font-size:0.62rem;letter-spacing:0.08em;color:var(--dust);}
+.dt-sc{font-size:0.52rem;letter-spacing:0.06em;color:rgba(157,163,187,0.35);}
+.dt-tm{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.9rem;font-weight:800;color:var(--cobalt-lt);line-height:1;
+}
+
+.about-tables{display:flex;flex-direction:column;gap:1.5rem;}
+
+.at-tbl{border:1px solid var(--wire);}
+.at-hd{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:0.5rem 1rem;background:rgba(59,75,140,0.14);
+  border-bottom:1px solid var(--wire);
+}
+.at-hd span{font-size:0.46rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(157,163,187,0.35);}
+.at-r{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:0.72rem 1rem;border-bottom:1px solid rgba(59,75,140,0.1);
+  align-items:baseline;transition:background 0.12s;
+}
+.at-r:last-child{border-bottom:none;}
+.at-r:hover{background:rgba(59,75,140,0.1);}
+.at-primary{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.05rem;font-weight:700;color:var(--cream);letter-spacing:0.02em;
+}
+.at-secondary{font-size:0.62rem;letter-spacing:0.06em;color:var(--dust);}
+.at-note{color:rgba(157,163,187,0.4);}
+.at-role{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.05rem;font-weight:700;color:var(--cobalt-lt);letter-spacing:0.02em;
+}
+.at-org{font-size:0.52rem;letter-spacing:0.06em;color:rgba(157,163,187,0.35);}
+
+/* SERVICES */
+#services{background:rgba(21,24,38,0.6);}
+.sv-intro{
+  font-size:0.82rem;line-height:1.8;
+  color:rgba(157,163,187,0.65);max-width:520px;margin-bottom:3rem;
+}
+.sv-grid{
+  display:flex;justify-content:center;
+}
+.sv-main{max-width:720px;width:100%;}
+.sv-main{
+  background:var(--cobalt);padding:3rem;position:relative;overflow:hidden;
+}
+.sv-main::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(7,9,13,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(7,9,13,0.08) 1px,transparent 1px);
+  background-size:8px 8px;
+}
+.sv-badge{
+  position:absolute;top:1.2rem;right:1.2rem;
+  font-size:0.46rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(242,237,232,0.28);border:1px solid rgba(242,237,232,0.1);
+  padding:0.2rem 0.55rem;
+}
+.sv-num{font-size:0.48rem;letter-spacing:0.2em;color:rgba(242,237,232,0.38);margin-bottom:1rem;}
+.sv-nm{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:3rem;font-weight:900;text-transform:uppercase;
+  line-height:0.88;color:var(--cream);margin-bottom:1rem;
+}
+.sv-nm em{font-style:italic;font-weight:700;color:rgba(242,237,232,0.55);display:block;}
+.sv-ds{font-size:0.76rem;line-height:1.8;color:rgba(242,237,232,0.6);margin-bottom:2rem;}
+.sv-feats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0.5rem 1.5rem;margin-bottom:2rem;
+}
+.sv-ft{
+  font-size:0.57rem;letter-spacing:0.05em;
+  color:rgba(242,237,232,0.52);padding-left:0.8rem;position:relative;
+}
+.sv-ft::before{content:'▪';position:absolute;left:0;color:var(--pink);opacity:0.75;}
+.sv-pr{
+  display:flex;align-items:baseline;gap:0.75rem;
+  padding-top:1.5rem;border-top:1px solid rgba(242,237,232,0.1);
+}
+.sv-pv{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:3.5rem;font-weight:900;color:var(--cream);line-height:1;
+}
+.sv-pn{font-size:0.48rem;letter-spacing:0.1em;color:rgba(242,237,232,0.32);line-height:1.85;}
+
+.sv-sec{display:flex;flex-direction:column;gap:1px;background:var(--wire);}
+.sv-cd{background:var(--ink);padding:2rem;flex:1;}
+.sv-cd.alt{background:rgba(59,75,140,0.07);}
+.sv-cn{font-size:0.46rem;letter-spacing:0.18em;color:var(--dust);margin-bottom:0.75rem;}
+.sv-cnm{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.55rem;font-weight:800;text-transform:uppercase;
+  color:var(--cream);line-height:1;margin-bottom:0.75rem;
+}
+.sv-cds{font-size:0.7rem;line-height:1.65;color:var(--dust);margin-bottom:1.2rem;}
+.sv-cpv{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:2.2rem;font-weight:800;color:var(--cobalt-lt);
+}
+.sv-cpt{font-size:0.46rem;letter-spacing:0.1em;color:var(--dust);opacity:0.45;margin-top:0.2rem;}
+
+/* BRAND */
+
+
+/* ATHLETES */
+#athletes{background:rgba(21,24,38,0.35);}
+.at-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--wire);border:1px solid var(--wire);
+}
+.at-cd{background:var(--ink);padding:2rem;transition:background 0.15s;}
+.at-cd.hl{background:var(--ink);}
+.at-cd:hover{background:rgba(59,75,140,0.18);}
+.at-qt{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.2rem;font-weight:400;font-style:italic;
+  line-height:1.45;color:rgba(242,237,232,0.7);margin-bottom:1.5rem;
+}
+.at-nm{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt-lt);}
+.at-ev{font-size:0.5rem;letter-spacing:0.12em;color:var(--dust);opacity:0.45;margin-top:0.2rem;}
+.at-note{font-size:0.48rem;letter-spacing:0.1em;color:rgba(157,163,187,0.22);font-style:italic;margin-top:1.5rem;}
+
+/* BOOKING */
+#booking{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:var(--navy);position:relative;z-index:1;
+}
+.bk-l{padding:6rem 2.5rem;border-right:1px solid var(--wire);}
+.bk-r{padding:6rem 2.5rem;}
+.bk-idx{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cobalt-lt);margin-bottom:1.5rem;}
+.bk-ttl{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3rem,5vw,5rem);font-weight:900;
+  text-transform:uppercase;line-height:0.88;
+  color:var(--cream);margin-bottom:1.2rem;
+}
+.bk-ttl em{font-style:italic;color:var(--cobalt-lt);}
+.bk-sub{font-size:0.76rem;line-height:1.8;color:var(--dust);margin-bottom:2rem;}
+.ct-rw{display:flex;align-items:baseline;gap:1.5rem;padding:0.75rem 0;border-bottom:1px solid var(--wire);}
+.ct-tp{font-size:0.48rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt-lt);opacity:0.55;min-width:50px;}
+.ct-vl{font-size:0.66rem;letter-spacing:0.06em;color:rgba(242,237,232,0.6);text-decoration:none;transition:color 0.15s;}
+.ct-vl:hover{color:var(--pink);}
+
+.f-ey{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cobalt-lt);margin-bottom:2rem;}
+.fg{margin-bottom:1.1rem;}
+.fl{display:block;font-size:0.48rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(157,163,187,0.38);margin-bottom:0.35rem;}
+.fi,.fsl,.fta{
+  width:100%;background:rgba(255,255,255,0.03);
+  border:1px solid rgba(59,75,140,0.28);
+  padding:0.7rem 0.85rem;font-family:'IBM Plex Mono',monospace;
+  font-size:0.78rem;font-weight:300;color:rgba(242,237,232,0.8);
+  outline:none;transition:border-color 0.15s;appearance:none;
+}
+.fi:focus,.fsl:focus,.fta:focus{border-color:var(--cobalt-lt);}
+.fi::placeholder,.fta::placeholder{color:rgba(157,163,187,0.18);}
+.fta{resize:vertical;min-height:84px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fsb{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:#fff;background:var(--pink);
+  border:1px solid var(--pink);padding:0.9rem 0;width:100%;
+  cursor:pointer;margin-top:0.5rem;transition:all 0.15s;
+}
+.fsb:hover{background:#fff;color:var(--pink);}
+.fsb:hover{background:var(--pink);color:#fff;}
+
+/* FOOTER */
+footer{
+  background:#030406;padding:1.75rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--wire);position:relative;z-index:1;
+}
+.ft-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.9rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(242,237,232,0.28);
+}
+.ft-links{display:flex;gap:2rem;}
+.ft-links a{
+  font-size:0.48rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(157,163,187,0.22);text-decoration:none;transition:color 0.15s;
+}
+.ft-links a:hover{color:var(--cobalt-lt);}
+.ft-copy{font-size:0.46rem;letter-spacing:0.1em;color:rgba(157,163,187,0.16);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp 0.6s ease forwards;opacity:0;}
+.hero-eyebrow{animation-delay:0.08s}
+h1{animation-delay:0.22s}
+.hero-sub{animation-delay:0.38s}
+.hero-btns{animation-delay:0.5s}
+
+/* MOBILE */
+@media(max-width:800px){
+  nav{padding:0 1.2rem;}
+  .nav-links{display:none;}
+  .hero-content{padding:0 1.2rem 3rem;}
+  .dr{display:none;}
+  .sec{padding:4rem 1.2rem;}
+  .about-grid,.sv-grid,.at-grid,#booking{grid-template-columns:1fr;}
+  .fr{grid-template-columns:1fr;}
+  .sv-feats{grid-template-columns:1fr;}
+  .bk-l{border-right:none;border-bottom:1px solid var(--wire);}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-text">X<span>Coaching</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#athletes">Testimonials</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Free Consult</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="scanline"></div>
+  <div class="hero-photo">
+    <img src="hero_image (2).png" alt="Hero">
+  </div>
+
+  <!-- tick marks -->
+  <div class="ticks" aria-hidden="true">
+    <div class="tk v" style="top:68px;left:2.5rem"></div>
+    <div class="tk v" style="top:68px;left:25%"></div>
+    <div class="tk v" style="top:68px;left:50%"></div>
+    <div class="tk v" style="top:68px;left:75%"></div>
+    <div class="tk v" style="top:68px;right:2.5rem"></div>
+    <div class="tk v" style="bottom:3rem;left:2.5rem"></div>
+    <div class="tk v" style="bottom:3rem;left:25%"></div>
+    <div class="tk v" style="bottom:3rem;left:50%"></div>
+    <div class="tk v" style="bottom:3rem;right:2.5rem"></div>
+    <div class="tk h" style="left:2.5rem;top:28%"></div>
+    <div class="tk h" style="left:2.5rem;top:55%"></div>
+    <div class="tk h" style="left:2.5rem;top:78%"></div>
+    <div class="tk h" style="right:2.5rem;top:28%"></div>
+    <div class="tk h" style="right:2.5rem;top:55%"></div>
+    <div class="tk h" style="right:2.5rem;top:78%"></div>
+  </div>
+
+  <!-- data readouts -->
+  <div class="dr dr-tl">1&gt;  40.021°N&#10;     75.343°W&#10;2:   SESSION_ACTIVE&#10;     RELAY_EXCHANGE&#10;3:   BIG EAST CONF.</div>
+  <div class="dr dr-tr">XCOACHING_v1.0&#10;POST-NCAA DIST.&#10;800M — MARATHON&#10;SCIENCE-BASED&#10;EST. 2024</div>
+  <div class="dr dr-br">CADENCE: 186 spm&#10;GCT:     198ms&#10;SPLIT:   54.2&#10;STATUS:  ██ ACTIVE</div>
+
+  <!-- hero copy — LEFT side, text covers right-side runner -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="ey-line"></span>
+      <span class="ey-txt">Elite Distance Coaching</span>
+    </div>
+    <h1>Train<br>Smart.<br><em>Race<br>Faster.</em></h1>
+    <p class="hero-sub">Science-backed, analytics-driven coaching for post-collegiate mid and long distance runners. Built by a D1 athlete who's done it — and studied it.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-p">Book Free Consultation</a>
+      <a href="#about" class="btn-g">Meet Xian →</a>
+    </div>
+
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti">Individualized Training Plans</span><span class="ti">Lactate Threshold</span>
+    <span class="ti">Race Strategy</span><span class="ti">Mental Performance</span>
+    <span class="ti">Speed Development</span><span class="ti">Injury Guidance</span>
+    <span class="ti">Strength Programming</span><span class="ti">Analytics-Driven</span>
+    <span class="ti">800m — Marathon</span><span class="ti">Zoom // FaceTime</span>
+    <span class="ti">Individualized Training Plans</span><span class="ti">Lactate Threshold</span>
+    <span class="ti">Race Strategy</span><span class="ti">Mental Performance</span>
+    <span class="ti">Speed Development</span><span class="ti">Injury Guidance</span>
+    <span class="ti">Strength Programming</span><span class="ti">Analytics-Driven</span>
+    <span class="ti">800m — Marathon</span><span class="ti">Zoom // FaceTime</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <h2 class="sec-ttl">The Coach<br><em>Behind the Plan</em></h2>
+      <div class="sec-meta">XIAN_SHIVELY&#10;NODE: COACHING&#10;STATUS: ACTIVE&#10;LOC: PHILA, PA</div>
+    </div>
+    <div class="about-grid">
+      <!-- LEFT: bio + school + role -->
+      <div class="about-left">
+        <p class="bio">I'm Xian Shively — a former D1 athlete at <strong>Cal Poly SLO</strong> and <strong>Villanova University</strong>, and assistant coach for Villanova's Men's Cross Country and Track program.</p>
+        <p class="bio">I know what elite collegiate training demands. I also know the disorienting void that hits when the team structure disappears after graduation — and how much potential gets left untapped without the right guide.</p>
+        <p class="bio">My <strong>MS in Analytics from Villanova</strong> isn't just a credential. It shapes every plan I write — measurable, periodized, and built around your physiology, your event, and your life.</p>
+        <!-- EDUCATION -->
+        <div class="at-tbl" style="margin-top:2rem;">
+          <div class="at-hd"><span>School</span><span>Major</span></div>
+          <div class="at-r"><span class="at-primary">Cal Poly SLO</span><span class="at-secondary">BS Business Admin<span class="at-note"> · Quantitative Analysis</span></span></div>
+          <div class="at-r"><span class="at-primary">Villanova University</span><span class="at-secondary">MS Analytics</span></div>
+        </div>
+        <!-- EXPERIENCE -->
+        <div class="at-tbl" style="margin-top:1px;">
+          <div class="at-hd"><span>Role</span><span>Organization</span></div>
+          <div class="at-r"><span class="at-role">Assistant Coach // XC &amp; T&amp;F, Men's</span><span class="at-org">Villanova</span></div>
+          <div class="at-r"><span class="at-role">Individual Coaching &amp; Consulting</span><span class="at-org">Independent</span></div>
+        </div>
+      </div>
+      <!-- RIGHT: photo + event PRs -->
+      <div class="about-right">
+        <div class="about-photo">
+          <img src="xian_pic.jpg" alt="Xian Shively" style="width:100%;height:100%;object-fit:cover;object-position:30% top;display:block;transform:scale(0.88) translateX(-6%);transform-origin:center top;">
+        </div>
+        <!-- PRs -->
+        <div class="dt">
+          <div class="dt-hd"><span>Event</span><span>School</span><span>PR</span></div>
+          <div class="dt-r"><span class="dt-ev">Mile</span><span class="dt-sc">Cal Poly</span><span class="dt-tm">3:59.74</span></div>
+          <div class="dt-r"><span class="dt-ev">3000m</span><span class="dt-sc">Villanova</span><span class="dt-tm">7:56.93</span></div>
+          <div class="dt-r"><span class="dt-ev">5000m</span><span class="dt-sc">Villanova</span><span class="dt-tm">13:53.61</span></div>
+          <div class="dt-r"><span class="dt-ev">10K XC</span><span class="dt-sc">Cal Poly</span><span class="dt-tm">29:17.8</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <h2 class="sec-ttl">Built Around<br><em>Your Event</em></h2>
+      <div class="sec-meta">COACHING_PROTO&#10;TEMPLATE: NONE&#10;CUSTOM: TRUE</div>
+    </div>
+    <p class="sv-intro">Nothing templated. Every athlete gets a plan built from scratch — around their event, schedule, training history, and goals.</p>
+    <div class="sv-grid">
+      <div class="sv-main">
+        <span class="sv-badge">Flagship</span>
+        <p class="sv-num">01 // COACHING</p>
+        <h3 class="sv-nm">1-on-1<br><em>Elite Coaching</em></h3>
+        <p class="sv-ds">Full-service remote coaching via Zoom and FaceTime. Weekly updated training plans, regular check-ins, and direct access when you need it.</p>
+        <div class="sv-feats">
+          <span class="sv-ft">Weekly individualized plans</span>
+          <span class="sv-ft">Zoom / FaceTime sessions</span>
+          <span class="sv-ft">Mileage &amp; speed development</span>
+          <span class="sv-ft">Race strategy</span>
+          <span class="sv-ft">Lactate threshold consulting</span>
+          <span class="sv-ft">Mental training</span>
+          <span class="sv-ft">Strength programming</span>
+          <span class="sv-ft">Injury guidance</span>
+        </div>
+        <div class="sv-pr">
+          <span class="sv-pv">$100</span>
+          <span class="sv-pn">/ month<br>details on consultation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ATHLETES -->
+<section class="sec" id="athletes">
+  <div class="sec-inner">
+    <div class="sec-hd">
+      <h2 class="sec-ttl">What They're<br><em>Saying</em></h2>
+    </div>
+    <div class="at-grid">
+      <div class="at-cd hl">
+        <p class="at-qt">"Testimonial from Jake — coming soon."</p>
+        <p class="at-nm">Jake</p><p class="at-ev">Post-Collegiate Distance Runner</p>
+      </div>
+      <div class="at-cd">
+        <p class="at-qt">"Testimonial from Liam — coming soon."</p>
+        <p class="at-nm">Liam</p><p class="at-ev">Post-Collegiate Distance Runner</p>
+      </div>
+      <div class="at-cd">
+        <p class="at-qt">"Testimonial from Marco — coming soon."</p>
+        <p class="at-nm">Marco</p><p class="at-ev">Post-Collegiate Distance Runner</p>
+      </div>
+    </div>
+    <p class="at-note">* Testimonials pending athlete approval</p>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<div id="booking">
+  <div class="bk-l">
+    <p class="bk-idx">05 // GET STARTED</p>
+    <h2 class="bk-ttl">Book Your<br><em>Free Consult</em></h2>
+    <p class="bk-sub">30-minute call — training history, goals, fit. No commitment. Fill out the intake form and I'll be in touch within 48 hours.</p>
+    <div class="ct-rw"><span class="ct-tp">Email</span><a href="mailto:xianshively@gmail.com" class="ct-vl">xianshively@gmail.com</a></div>
+    <div class="ct-rw"><span class="ct-tp">Phone</span><a href="tel:8189199869" class="ct-vl">(818) 919-9869</a></div>
+    <div class="ct-rw"><span class="ct-tp">IG</span><a href="https://instagram.com/xian_shiv" target="_blank" class="ct-vl">@xian_shiv</a></div>
+  </div>
+  <div class="bk-r">
+    <p class="f-ey">Intake Form</p>
+    <div class="fg fr">
+      <div><label class="fl">First Name</label><input id="if-first" type="text" class="fi" placeholder="Alex"></div>
+      <div><label class="fl">Last Name</label><input id="if-last" type="text" class="fi" placeholder="Rivera"></div>
+    </div>
+    <div class="fg"><label class="fl">Email</label><input id="if-email" type="email" class="fi" placeholder="alex@email.com"></div>
+    <div class="fg">
+      <label class="fl">Primary Event</label>
+      <select id="if-event" class="fsl fi">
+        <option disabled selected>Select your event</option>
+        <option>800m</option><option>1500m / Mile</option><option>3000m / 2 Mile</option>
+        <option>5K</option><option>10K</option><option>Half Marathon</option><option>Marathon</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Current PRs</label><input id="if-prs" type="text" class="fi" placeholder="e.g. Mile: 4:12, 5K: 14:45"></div>
+    <div class="fg"><label class="fl">Your Goals</label><textarea id="if-goals" class="fta" placeholder="What are you training for?"></textarea></div>
+    <div class="fg"><label class="fl">Anything else?</label><textarea id="if-other" class="fta" placeholder="Questions, injury history, context..."></textarea></div>
+    <button class="fsb" onclick="submitIntakeForm()">Submit Intake Form →</button>
+  </div>
+
+  <script>
+  function submitIntakeForm() {
+    var first  = document.getElementById('if-first').value.trim();
+    var last   = document.getElementById('if-last').value.trim();
+    var email  = document.getElementById('if-email').value.trim();
+    var event  = document.getElementById('if-event').value;
+    var prs    = document.getElementById('if-prs').value.trim();
+    var goals  = document.getElementById('if-goals').value.trim();
+    var other  = document.getElementById('if-other').value.trim();
+
+    if (!first || !last || !email) {
+      alert('Please fill in your name and email before submitting.');
+      return;
+    }
+
+    var subject = 'Coaching Intake — ' + first + ' ' + last;
+    var body =
+      'Name: ' + first + ' ' + last + '\n' +
+      'Email: ' + email + '\n' +
+      'Primary Event: ' + (event || 'Not selected') + '\n' +
+      'Current PRs: ' + (prs || '—') + '\n\n' +
+      'Goals:\n' + (goals || '—') + '\n\n' +
+      'Additional Notes:\n' + (other || '—');
+
+    window.location.href = 'mailto:xianshively@gmail.com'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+  }
+  </script>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="ft-logo">X Coaching</span>
+  <div class="ft-links">
+    <a href="#about">About</a><a href="#services">Services</a>
+    <a href="#athletes">Athletes</a><a href="#booking">Contact</a>
+    <a href="https://instagram.com/xian_shiv" target="_blank">@xian_shiv</a>
+  </div>
+  <p class="ft-copy">&copy; 2024 X Coaching. All rights reserved.</p>
+</footer>
+
+
+
+<style>
+/* ── Scroll reveal (bidirectional) ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── xian_pic: greyscale by default, colour on hover ── */
+.about-photo img {
+  filter: grayscale(1) contrast(1.1) brightness(1.0);
+  transition: filter 0.55s ease;
+}
+.about-photo:hover img {
+  filter: grayscale(0) contrast(1.1) brightness(1.0);
+}
+</style>
+
+<script>
+/* ── Bidirectional scroll reveal ── */
+(function () {
+  var targets = document.querySelectorAll(
+    '.sec-hd, .bio, .at-tbl, .dt, .sv-main, .at-cd, .bk-l, .bk-r, .about-photo, .sv-intro'
+  );
+  targets.forEach(function (el) { el.classList.add('reveal'); });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      } else {
+        e.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  targets.forEach(function (el) { io.observe(el); });
+})();
+
+/* ── Hero parallax (light) ── */
+(function () {
+  var heroImg = document.querySelector('.hero-photo img');
+  if (!heroImg) return;
+  window.addEventListener('scroll', function () {
+    heroImg.style.transform = 'translateY(' + (window.scrollY * 0.28) + 'px)';
+  }, { passive: true });
+})();
+
+/* ── PR times count-up ── */
+(function () {
+  function parseTime(str) {
+    var parts = str.split(':');
+    var mins = parseInt(parts[0], 10);
+    var secs = parseFloat(parts[1]);
+    return { mins: mins, secs: secs, total: mins * 60 + secs };
+  }
+
+  function formatTime(totalSecs, decimalPlaces) {
+    var m = Math.floor(totalSecs / 60);
+    var s = totalSecs - m * 60;
+    return m + ':' + (s < 10 ? '0' : '') + s.toFixed(decimalPlaces);
+  }
+
+  var cells = document.querySelectorAll('.dt-tm');
+  if (!cells.length) return;
+
+  var finals = Array.prototype.map.call(cells, function (el) {
+    var raw = el.textContent.trim();
+    var decimals = raw.includes('.') ? raw.split('.')[1].length : 0;
+    return { el: el, parsed: parseTime(raw), decimals: decimals, original: raw };
+  });
+
+  var triggered = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (triggered || !entries[0].isIntersecting) return;
+    triggered = true;
+    io.disconnect();
+
+    var duration = 2200; // ms
+    var start = null;
+
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      // ease-out cubic
+      var eased = 1 - Math.pow(1 - progress, 3);
+
+      finals.forEach(function (item) {
+        var current = eased * item.parsed.total;
+        item.el.textContent = formatTime(current, item.decimals);
+      });
+
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }, { threshold: 0.5 });
+
+  var table = document.querySelector('.dt');
+  if (table) io.observe(table);
+})();
+</script>
+
+</html>

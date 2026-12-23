@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XCoaching — Xian Shively</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --warm-white: #FAFAF8;
+    --stone: #C8C0B4;
+    --charcoal: #2A2A27;
+    --deep: #1A1A18;
+    --accent: #8B6F47;
+    --accent-light: #D4A96A;
+    --mid: #6B6860;
+    --light-line: #E8E4DE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-line);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--deep);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--charcoal);
+    text-decoration: none;
+    padding: 0.65rem 1.4rem;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--charcoal);
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent); }
+
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--charcoal);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border-top: 1px solid var(--light-line);
+    padding-top: 2rem;
+  }
+
+  .stat-item {
+    padding-right: 2rem;
+    border-right: 1px solid var(--light-line);
+  }
+
+  .stat-item:last-child { border-right: none; padding-left: 2rem; padding-right: 0; }
+  .stat-item:nth-child(2) { padding-left: 2rem; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--deep);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-top: 0.35rem;
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--deep);
+    overflow: hidden;
+  }
+
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    background: linear-gradient(160deg, #1A1A18 0%, #2A2A27 60%, #3A3530 100%);
+  }
+
+  .hero-img-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    opacity: 0.5;
+  }
+
+  .photo-note {
+    font-size: 0.75rem;
+    color: var(--stone);
+    opacity: 0.4;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* Track graphic decoration */
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(200,192,180,0.12);
+    border-radius: 50%;
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(200,192,180,0.07);
+    border-radius: 50%;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; }
+
+  /* ── APPROACH STRIP ── */
+  #approach {
+    background: var(--deep);
+    padding: 2.5rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    overflow-x: auto;
+  }
+
+  .approach-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .approach-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    flex-shrink: 0;
+  }
+
+  .approach-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-bio {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--mid);
+    margin-bottom: 2rem;
+  }
+
+  .about-bio strong { color: var(--charcoal); font-weight: 500; }
+
+  .credentials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .credential-card {
+    background: var(--warm-white);
+    border: 1px solid var(--light-line);
+    padding: 1.5rem;
+  }
+
+  .cred-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .cred-degree {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+
+  .cred-detail {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  /* PRs table */
+  .prs-block {
+    margin-top: 2.5rem;
+  }
+
+  .prs-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--light-line);
+  }
+
+  .pr-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--light-line);
+  }
+
+  .pr-event {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+
+  .pr-school {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--stone);
+    letter-spacing: 0.08em;
+  }
+
+  .pr-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+
+  .coaching-history {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .coaching-history .prs-title { color: rgba(200,192,180,0.5); }
+
+  .coaching-history .pr-row { border-bottom-color: rgba(200,192,180,0.1); }
+
+  .coaching-history .pr-event { color: var(--stone); }
+
+  .coaching-history .pr-time {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--warm-white);
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: end;
+  }
+
+  .services-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--mid);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1px;
+    background: var(--light-line);
+    border: 1px solid var(--light-line);
+  }
+
+  .service-card {
+    background: var(--warm-white);
+    padding: 2.5rem;
+  }
+
+  .service-card.featured {
+    background: var(--deep);
+  }
+
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.featured .service-num { color: rgba(200,192,180,0.4); }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .service-card.featured .service-name { color: var(--cream); }
+
+  .service-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--mid);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card.featured .service-desc { color: var(--stone); }
+
+  .service-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .service-includes li {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    color: var(--mid);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .service-includes li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--accent-light);
+  }
+
+  .service-card.featured .service-includes li { color: var(--stone); }
+
+  .service-price {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--light-line);
+  }
+
+  .service-card.featured .service-price { border-top-color: rgba(200,192,180,0.15); }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--deep);
+  }
+
+  .service-card.featured .price-amount { color: var(--accent-light); }
+
+  .price-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    background: var(--deep);
+    padding: 6rem 4rem;
+  }
+
+  #testimonials .section-label { color: var(--accent-light); }
+  #testimonials .section-title { color: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    border: 1px solid rgba(200,192,180,0.12);
+    padding: 2rem;
+  }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--stone);
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(200,192,180,0.4);
+  }
+
+  .testimonials-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: rgba(200,192,180,0.25);
+    margin-top: 2rem;
+    font-style: italic;
+  }
+
+  /* ── BOOKING ── */
+  #booking {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .booking-left {
+    padding: 6rem 4rem;
+    background: var(--cream);
+  }
+
+  .booking-right {
+    padding: 6rem 4rem;
+    background: var(--warm-white);
+    border-left: 1px solid var(--light-line);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid var(--light-line);
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--accent);
+  }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-submit {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--charcoal);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover { background: var(--accent); }
+
+  .contact-block {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--light-line);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--light-line);
+  }
+
+  .contact-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+    min-width: 60px;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(200,192,180,0.08);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-logo span { color: var(--accent-light); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: rgba(200,192,180,0.3);
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(200,192,180,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.7s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-headline { animation-delay: 0.25s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+  .hero-stats { animation-delay: 0.7s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { min-height: 300px; }
+
+    section { padding: 4rem 1.5rem; }
+
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .credentials-grid { grid-template-columns: 1fr; }
+
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    #booking { grid-template-columns: 1fr; }
+    .booking-right { border-left: none; border-top: 1px solid var(--light-line); }
+
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+
+    #approach { padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">X<span>Coaching</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Athletes</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Free Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Elite Distance Coaching</p>
+    <h1 class="hero-headline">Train smarter.<br><em>Race faster.</em></h1>
+    <p class="hero-sub">Science-backed, data-driven coaching for post-collegiate mid and long distance runners ready to push beyond their limits.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Book Free Consultation</a>
+      <a href="#about" class="btn-ghost">Meet Xian</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3:59</div>
+        <div class="stat-label">Mile PR</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">D1</div>
+        <div class="stat-label">Cal Poly + Villanova</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">MS</div>
+        <div class="stat-label">Analytics, Nova</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <span class="photo-note">← Photo of Xian goes here</span>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH STRIP -->
+<div id="approach">
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Individualized Training Plans</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Lactate Threshold Consulting</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Race Strategy</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Mental Performance</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Injury Guidance</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Strength & Speed Development</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">Analytics-Driven Approach</span></div>
+  <div class="approach-item"><div class="approach-dot"></div><span class="approach-text">800m – Marathon</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <p class="section-label">About</p>
+    <h2 class="section-title">The coach<br>behind the <em>plan.</em></h2>
+    <p class="about-bio">
+      I'm Xian Shively — a former D1 athlete and <strong>assistant coach at Villanova University</strong>, now working one-on-one with post-collegiate runners who are serious about what comes next.
+    </p>
+    <p class="about-bio">
+      I ran at Cal Poly San Luis Obispo and Villanova, competing across cross country, indoor, and outdoor track. I know what it takes to train at the highest collegiate level — and I know how disorienting it can be when the structure disappears after graduation.
+    </p>
+    <p class="about-bio">
+      My <strong>MS in Analytics from Villanova</strong> isn't just a credential — it shapes how I coach. I believe in measurable, repeatable progress. Every plan I write is rooted in exercise science, data, and the specific physiological demands of your event and goals.
+    </p>
+
+    <div class="coaching-history">
+      <p class="prs-title">Coaching Experience</p>
+      <div class="pr-row">
+        <span class="pr-event">Assistant Coach — Villanova University</span>
+        <span class="pr-time">Men's XC & T&F</span>
+      </div>
+      <div class="pr-row">
+        <span class="pr-event">Individual Consulting</span>
+        <span class="pr-time">Post-collegiate athletes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <div class="credentials-grid">
+      <div class="credential-card">
+        <p class="cred-school">Cal Poly SLO</p>
+        <p class="cred-degree">BS Business Administration</p>
+        <p class="cred-detail">Concentration in Quantitative Analysis<br>D1 Cross Country & Track and Field</p>
+      </div>
+      <div class="credential-card">
+        <p class="cred-school">Villanova University</p>
+        <p class="cred-degree">MS Analytics</p>
+        <p class="cred-detail">D1 Cross Country & Track and Field<br>Assistant Coach, Men's Program</p>
+      </div>
+    </div>
+
+    <div class="prs-block">
+      <p class="prs-title">Personal Records</p>
+      <div class="pr-row">
+        <span class="pr-event">Mile</span>
+        <span class="pr-school">Cal Poly</span>
+        <span class="pr-time">3:59.74</span>
+      </div>
+      <div class="pr-row">
+        <span class="pr-event">3K</span>
+        <span class="pr-school">Villanova</span>
+        <span class="pr-time">7:56.93</span>
+      </div>
+      <div class="pr-row">
+        <span class="pr-event">5K</span>
+        <span class="pr-school">Villanova</span>
+        <span class="pr-time">13:53.61</span>
+      </div>
+      <div class="pr-row">
+        <span class="pr-event">10K XC</span>
+        <span class="pr-school">Cal Poly</span>
+        <span class="pr-time">29:17.8</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-label">Services</p>
+      <h2 class="section-title">Built around<br>your <em>event.</em></h2>
+    </div>
+    <p class="services-desc">Every athlete gets a different plan. Your mileage, your event, your race schedule, your life — all of it goes into what I write for you. Nothing is templated.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Featured -->
+    <div class="service-card featured">
+      <p class="service-num">01</p>
+      <h3 class="service-name">1-on-1 Elite<br>Coaching</h3>
+      <p class="service-desc">Full-service remote coaching for serious post-collegiate distance runners. Weekly updated training plans, regular check-ins, and direct access to me.</p>
+      <ul class="service-includes">
+        <li>Weekly individualized training plan updates</li>
+        <li>Zoom / FaceTime coaching sessions</li>
+        <li>Workouts, mileage & speed development</li>
+        <li>Race strategy & mental performance</li>
+        <li>Lactate threshold consulting</li>
+        <li>Strength & lifting programming</li>
+        <li>Injury guidance when needed</li>
+        <li>Science-based, analytics-driven approach</li>
+      </ul>
+      <div class="service-price">
+        <div class="price-amount">$100</div>
+        <div class="price-period">/ month — details on consultation</div>
+      </div>
+    </div>
+
+    <!-- Free consult -->
+    <div class="service-card">
+      <p class="service-num">02</p>
+      <h3 class="service-name">Free Consultation</h3>
+      <p class="service-desc">A 30-minute session to talk through your training history, current goals, and whether we're a good fit.</p>
+      <ul class="service-includes">
+        <li>30-minute Zoom or phone call</li>
+        <li>Training history review</li>
+        <li>Goal setting conversation</li>
+        <li>No commitment required</li>
+      </ul>
+      <div class="service-price">
+        <div class="price-amount">Free</div>
+        <div class="price-period">Start here</div>
+      </div>
+    </div>
+
+    <!-- À la carte -->
+    <div class="service-card">
+      <p class="service-num">03</p>
+      <h3 class="service-name">Individual Sessions</h3>
+      <p class="service-desc">One-off coaching calls for athletes who need specific guidance — race prep, injury questions, or a training plan review.</p>
+      <ul class="service-includes">
+        <li>Race-specific strategy sessions</li>
+        <li>Training plan critique</li>
+        <li>Injury & recovery guidance</li>
+        <li>Flexible scheduling</li>
+      </ul>
+      <div class="service-price">
+        <div class="price-amount">TBD</div>
+        <div class="price-period">Reach out to discuss</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-label">Athletes</p>
+  <h2 class="section-title">What they're <em>saying.</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Testimonial from Jake — coming soon."</p>
+      <p class="testimonial-author">Jake — Post-Collegiate Distance Runner</p>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Testimonial from Liam — coming soon."</p>
+      <p class="testimonial-author">Liam — Post-Collegiate Distance Runner</p>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Testimonial from Marco — coming soon."</p>
+      <p class="testimonial-author">Marco — Post-Collegiate Distance Runner</p>
+    </div>
+  </div>
+  <p class="testimonials-note">* Testimonials pending athlete approval</p>
+</section>
+
+<!-- BOOKING -->
+<div id="booking">
+  <div class="booking-left">
+    <p class="section-label">Get Started</p>
+    <h2 class="section-title">Book your free<br><em>consultation.</em></h2>
+    <p class="about-bio" style="margin-top:1rem;">Fill out the intake form and I'll be in touch within 48 hours to schedule a 30-minute call. No commitment required — let's just talk.</p>
+
+    <div class="contact-block">
+      <p class="prs-title">Direct Contact</p>
+      <div class="contact-item">
+        <span class="contact-type">Email</span>
+        <a href="mailto:xianshively@gmail.com" class="contact-value">xianshively@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-type">Phone</span>
+        <a href="tel:8189199869" class="contact-value">(818) 919-9869</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-type">Instagram</span>
+        <a href="https://instagram.com/xian_shiv" target="_blank" class="contact-value">@xian_shiv</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-right">
+    <p class="section-label">Intake Form</p>
+    <h3 class="section-title" style="font-size:1.8rem;margin-bottom:2rem;">Tell me about<br><em>yourself.</em></h3>
+
+    <div class="form-group">
+      <div class="form-row">
+        <div>
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Alex">
+        </div>
+        <div>
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Rivera">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" placeholder="alex@email.com">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Primary Event</label>
+      <select class="form-select form-input">
+        <option value="" disabled selected>Select your event</option>
+        <option>800m</option>
+        <option>1500m / Mile</option>
+        <option>3000m / 2 Mile</option>
+        <option>5K</option>
+        <option>10K</option>
+        <option>Half Marathon</option>
+        <option>Marathon</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Current PRs</label>
+      <input type="text" class="form-input" placeholder="e.g. 1500m: 3:52, 5K: 14:10">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Goals</label>
+      <textarea class="form-textarea" placeholder="What are you training for? What do you want to achieve?"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Questions or Anything Else</label>
+      <textarea class="form-textarea" placeholder="Anything else I should know going into our consultation?"></textarea>
+    </div>
+
+    <button class="form-submit">Submit & Book Consultation</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">X<span>Coaching</span></span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Contact</a>
+    <a href="https://instagram.com/xian_shiv" target="_blank">Instagram</a>
+  </div>
+  <span class="footer-copy">© 2025 XCoaching — Xian Shively</span>
+</footer>
+
+</body>
+</html>
