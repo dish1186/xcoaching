@@ -9,15 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,700;0,800;0,900;1,700&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink:       #F4F1EB;
+  --paper:     #F4F1EB;
   --cobalt:    #3B4B8C;
   --cobalt-lt: #6673B6;
   --pink:      #D8406A;
-  --cream:     #1E2035;
-  --navy:      #EAE6DE;
   --dust:      #5C6080;
   --wire:      rgba(59,75,140,0.18);
-  --wire-lt:   rgba(59,75,140,0.08);
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -43,15 +40,6 @@ nav{
   border-bottom:1px solid rgba(59,75,140,0.15);
 }
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo-mark{
-  height:34px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-}
-.nav-logo-mark img{
-  height:34px;width:auto;
-  image-rendering:pixelated;
-  filter:invert(0);
-}
 .nav-logo-text{
   font-family:'Barlow Condensed',sans-serif;
   font-size:1.05rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;
@@ -60,12 +48,12 @@ nav{
 .nav-logo-text span{color:var(--cobalt);}
 .nav-links{display:flex;gap:2rem;list-style:none;}
 .nav-links a{
-  font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;
   color:#5C6080;text-decoration:none;transition:color 0.15s;
 }
 .nav-links a:hover{color:#1E2035;}
 .nav-cta{
-  font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
   color:#fff;background:var(--pink);
   text-decoration:none;padding:0.5rem 1.2rem;
   border:1px solid var(--pink);transition:all 0.15s;
@@ -100,36 +88,9 @@ nav{
   -webkit-mask-composite:source-in;mask-composite:intersect;
   opacity:0;transition:opacity 0.25s ease;
 }
-.hero-art:hover::after{opacity:1;}
+.hero-art:hover::after,.hero-art.on::after{opacity:1;}
+.hero-art{touch-action:pan-y;}
 
-
-/* scanline */
-.scanline{
-  position:absolute;left:0;right:0;height:1px;z-index:4;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(102,115,182,0.55),transparent);
-  animation:scanAnim 5s linear infinite;
-}
-@keyframes scanAnim{
-  0%{top:52px;opacity:0}5%{opacity:1}93%{opacity:0.8}100%{top:100%;opacity:0}
-}
-
-/* Sfera tick marks */
-.ticks{position:absolute;inset:0;z-index:2;pointer-events:none;}
-.tk{position:absolute;background:rgba(157,163,187,0.3);}
-.tk.v{width:1px;height:12px;}
-.tk.h{width:12px;height:1px;}
-
-/* data readouts */
-.dr{
-  position:absolute;z-index:3;
-  font-family:'IBM Plex Mono',monospace;
-  font-size:0.48rem;letter-spacing:0.1em;line-height:2.1;
-  color:rgba(157,163,187,0.45);
-  white-space:pre;
-}
-.dr-tl{top:5rem;left:2.5rem;}
-.dr-tr{top:5rem;right:2.5rem;text-align:right;}
-.dr-br{bottom:3.5rem;right:2.5rem;text-align:right;}
 
 /* hero content */
 .hero-content{
@@ -148,54 +109,25 @@ h1{
 h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
 
 .hero-sub{
-  font-size:0.78rem;line-height:1.85;
-  color:rgba(30,32,53,0.65);max-width:520px;margin:0;
+  font-size:0.85rem;line-height:1.85;
+  color:rgba(30,32,53,0.8);max-width:520px;margin:0;
 }
 .hero-btns{display:flex;gap:1rem;flex-shrink:0;}
 .btn-p{
-  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
   color:#fff;background:var(--pink);text-decoration:none;
   padding:0.8rem 1.7rem;border:1px solid var(--pink);
   display:inline-block;transition:all 0.15s;
 }
-.btn-p:hover{background:#fff;border-color:#fff;color:var(--pink);}
+.btn-p:hover{background:#fff;color:var(--pink);}
 .btn-g{
-  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
   color:#1E2035;background:transparent;text-decoration:none;
   padding:0.8rem 1.7rem;border:1px solid rgba(30,32,53,0.3);
   display:inline-block;transition:all 0.15s;
 }
 .btn-g:hover{border-color:#1E2035;}
 
-
-/* scroll hint */
-.scroll-hint{
-  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
-  z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;
-}
-.scroll-line{
-  width:1px;height:36px;
-  background:linear-gradient(transparent,rgba(30,32,53,0.3));
-  animation:sPulse 2s ease-in-out infinite;
-}
-@keyframes sPulse{0%,100%{opacity:0.25}50%{opacity:1}}
-.scroll-lbl{font-size:0.42rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(30,32,53,0.35);}
-
-/* TICKER */
-.ticker{
-  background:var(--pink);overflow:hidden;height:2.4rem;
-  border-top:1px solid rgba(216,64,106,0.6);
-  border-bottom:1px solid rgba(216,64,106,0.6);
-  position:relative;z-index:1;
-}
-.ticker-track{display:flex;white-space:nowrap;animation:tickAnim 26s linear infinite;}
-.ti{
-  font-size:0.58rem;letter-spacing:0.16em;text-transform:uppercase;
-  color:rgba(255,255,255,0.9);padding:0 2.2rem;
-  display:flex;align-items:center;gap:1rem;
-}
-.ti::before{content:'◆';font-size:0.35rem;color:rgba(255,255,255,0.6);opacity:0.85;}
-@keyframes tickAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* SECTIONS */
 .sec{padding:6rem 2.5rem;position:relative;z-index:1;}
@@ -205,12 +137,6 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   margin-bottom:3.5rem;padding-bottom:1rem;
   border-bottom:1px solid rgba(59,75,140,0.18);
 }
-.sec-idx{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.7rem;font-weight:700;
-  color:var(--cobalt-lt);letter-spacing:0.2em;
-  flex-shrink:0;
-}
 .sec-ttl{
   font-family:'Barlow Condensed',sans-serif;
   font-size:clamp(2.8rem,5vw,5.5rem);
@@ -218,11 +144,6 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   color:#1E2035;letter-spacing:-0.01em;flex:1;
 }
 .sec-ttl em{font-style:italic;font-weight:700;color:var(--cobalt);}
-.sec-meta{
-  font-size:0.48rem;letter-spacing:0.12em;line-height:2;
-  color:var(--dust);opacity:0.4;text-align:right;max-width:150px;
-}
-
 /* ABOUT */
 #about{background:#F4F1EB;}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:stretch;}
@@ -238,7 +159,7 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   padding:0.5rem 1rem;background:rgba(59,75,140,0.08);
   border-bottom:1px solid rgba(59,75,140,0.18);
 }
-.dt-hd span{font-size:0.46rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(59,75,140,0.45);}
+.dt-hd span{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt);}
 .dt-r{
   display:grid;grid-template-columns:1fr 90px 130px;
   padding:0.72rem 1rem;border-bottom:1px solid rgba(59,75,140,0.1);
@@ -246,8 +167,8 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
 }
 .dt-r:last-child{border-bottom:none;}
 .dt-r:hover{background:rgba(59,75,140,0.07);}
-.dt-ev{font-size:0.62rem;letter-spacing:0.08em;color:#5C6080;}
-.dt-sc{font-size:0.52rem;letter-spacing:0.06em;color:rgba(59,75,140,0.4);}
+.dt-ev{font-size:0.8rem;letter-spacing:0.08em;color:#5C6080;}
+.dt-sc{font-size:0.75rem;letter-spacing:0.06em;color:var(--dust);}
 .dt-tm{
   font-family:'Barlow Condensed',sans-serif;
   font-size:1.9rem;font-weight:800;color:var(--pink);line-height:1;
@@ -261,7 +182,7 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   padding:0.5rem 1rem;background:rgba(59,75,140,0.08);
   border-bottom:1px solid rgba(59,75,140,0.18);
 }
-.at-hd span{font-size:0.46rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(59,75,140,0.45);}
+.at-hd span{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt);}
 .at-r{
   display:grid;grid-template-columns:1fr 1fr;
   padding:0.72rem 1rem;border-bottom:1px solid rgba(59,75,140,0.1);
@@ -273,78 +194,48 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   font-family:'Barlow Condensed',sans-serif;
   font-size:1.05rem;font-weight:700;color:#1E2035;letter-spacing:0.02em;
 }
-.at-secondary{font-size:0.62rem;letter-spacing:0.06em;color:#5C6080;}
-.at-note{color:rgba(59,75,140,0.35);}
+.at-secondary{font-size:0.8rem;letter-spacing:0.06em;color:#5C6080;}
+.at-note{color:var(--dust);}
 .at-role{
   font-family:'Barlow Condensed',sans-serif;
   font-size:1.05rem;font-weight:700;color:#1E2035;letter-spacing:0.02em;
 }
-.at-org{font-size:0.52rem;letter-spacing:0.06em;color:rgba(59,75,140,0.4);}
+.at-org{font-size:0.75rem;letter-spacing:0.06em;color:var(--dust);}
 
 /* SERVICES */
 #services{background:#EAE6DE;}
-.sv-intro{
-  font-size:0.82rem;line-height:1.8;
-  color:rgba(30,32,53,0.65);max-width:520px;margin-bottom:3rem;
-}
 .sv-grid{
   display:flex;justify-content:center;
 }
-.sv-main{max-width:720px;width:100%;}
 .sv-main{
+  max-width:720px;width:100%;
   background:var(--cobalt);padding:3rem;position:relative;overflow:hidden;
 }
-.sv-badge{
-  position:absolute;top:1.2rem;right:1.2rem;
-  font-size:0.46rem;letter-spacing:0.16em;text-transform:uppercase;
-  color:rgba(242,237,232,0.28);border:1px solid rgba(242,237,232,0.1);
-  padding:0.2rem 0.55rem;
-}
-.sv-num{font-size:0.48rem;letter-spacing:0.2em;color:rgba(242,237,232,0.38);margin-bottom:1rem;}
 .sv-nm{
   font-family:'Barlow Condensed',sans-serif;
   font-size:3rem;font-weight:900;text-transform:uppercase;
-  line-height:0.88;color:var(--cream);margin-bottom:1rem;
+  line-height:0.88;color:var(--paper);margin-bottom:1rem;
 }
-.sv-nm em{font-style:italic;font-weight:700;color:rgba(242,237,232,0.55);display:block;}
-.sv-ds{font-size:0.76rem;line-height:1.8;color:rgba(242,237,232,0.6);margin-bottom:2rem;}
+.sv-nm em{font-style:italic;font-weight:700;color:rgba(244,241,235,0.8);display:block;}
+.sv-ds{font-size:0.85rem;line-height:1.8;color:rgba(244,241,235,0.88);margin-bottom:2rem;}
 .sv-feats{
   display:grid;grid-template-columns:1fr 1fr;
   gap:0.5rem 1.5rem;margin-bottom:2rem;
 }
 .sv-ft{
-  font-size:0.57rem;letter-spacing:0.05em;
-  color:rgba(242,237,232,0.52);padding-left:0.8rem;position:relative;
+  font-size:0.8rem;letter-spacing:0.04em;
+  color:rgba(244,241,235,0.88);padding-left:0.8rem;position:relative;
 }
-.sv-ft::before{content:'▪';position:absolute;left:0;color:var(--pink);opacity:0.75;}
+.sv-ft::before{content:'▪';position:absolute;left:0;color:var(--pink);}
 .sv-pr{
   display:flex;align-items:baseline;gap:0.75rem;
-  padding-top:1.5rem;border-top:1px solid rgba(242,237,232,0.1);
+  padding-top:1.5rem;border-top:1px solid rgba(244,241,235,0.2);
 }
 .sv-pv{
   font-family:'Barlow Condensed',sans-serif;
-  font-size:3.5rem;font-weight:900;color:var(--cream);line-height:1;
+  font-size:3.5rem;font-weight:900;color:var(--paper);line-height:1;
 }
-.sv-pn{font-size:0.48rem;letter-spacing:0.1em;color:rgba(242,237,232,0.32);line-height:1.85;}
-
-.sv-sec{display:flex;flex-direction:column;gap:1px;background:var(--wire);}
-.sv-cd{background:var(--ink);padding:2rem;flex:1;}
-.sv-cd.alt{background:rgba(59,75,140,0.07);}
-.sv-cn{font-size:0.46rem;letter-spacing:0.18em;color:var(--dust);margin-bottom:0.75rem;}
-.sv-cnm{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:1.55rem;font-weight:800;text-transform:uppercase;
-  color:var(--cream);line-height:1;margin-bottom:0.75rem;
-}
-.sv-cds{font-size:0.7rem;line-height:1.65;color:var(--dust);margin-bottom:1.2rem;}
-.sv-cpv{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:2.2rem;font-weight:800;color:var(--cobalt-lt);
-}
-.sv-cpt{font-size:0.46rem;letter-spacing:0.1em;color:var(--dust);opacity:0.45;margin-top:0.2rem;}
-
-/* BRAND */
-
+.sv-pn{font-size:0.75rem;letter-spacing:0.08em;color:rgba(244,241,235,0.85);line-height:1.6;}
 
 /* ATHLETES */
 #athletes{background:#EDE9E3;}
@@ -353,16 +244,14 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   gap:1rem;background:transparent;border:none;
 }
 .at-cd{background:#F4F1EB;padding:2rem;transition:background 0.15s;border:1px solid rgba(59,75,140,0.12);}
-.at-cd.hl{background:#F4F1EB;}
 .at-cd:hover{background:rgba(59,75,140,0.08);}
 .at-qt{
   font-family:'Barlow Condensed',sans-serif;
   font-size:1.2rem;font-weight:400;font-style:italic;
   line-height:1.45;color:rgba(30,32,53,0.75);margin-bottom:1.5rem;
 }
-.at-nm{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt-lt);}
-.at-ev{font-size:0.5rem;letter-spacing:0.12em;color:#5C6080;opacity:0.65;margin-top:0.2rem;}
-.at-note{font-size:0.48rem;letter-spacing:0.1em;color:rgba(59,75,140,0.35);font-style:italic;margin-top:1.5rem;}
+.at-nm{font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt);}
+.at-ev{font-size:0.72rem;letter-spacing:0.08em;color:var(--dust);margin-top:0.2rem;}
 
 /* BOOKING */
 #booking{
@@ -371,7 +260,6 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
 }
 .bk-l{padding:6rem 2.5rem;border-right:1px solid rgba(59,75,140,0.18);}
 .bk-r{padding:6rem 2.5rem;}
-.bk-idx{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cobalt);margin-bottom:1.5rem;}
 .bk-ttl{
   font-family:'Barlow Condensed',sans-serif;
   font-size:clamp(3rem,5vw,5rem);font-weight:900;
@@ -379,35 +267,35 @@ h1 em{font-style:italic;font-weight:700;color:var(--cobalt);display:block;}
   color:#1E2035;margin-bottom:1.2rem;
 }
 .bk-ttl em{font-style:italic;color:var(--cobalt);}
-.bk-sub{font-size:0.76rem;line-height:1.8;color:#5C6080;margin-bottom:2rem;}
+.bk-sub{font-size:0.85rem;line-height:1.8;color:#5C6080;margin-bottom:2rem;}
 .ct-rw{display:flex;align-items:baseline;gap:1.5rem;padding:0.75rem 0;border-bottom:1px solid rgba(59,75,140,0.18);}
-.ct-tp{font-size:0.48rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt-lt);opacity:0.55;min-width:50px;}
-.ct-vl{font-size:0.66rem;letter-spacing:0.06em;color:#5C6080;text-decoration:none;transition:color 0.15s;}
+.ct-tp{font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--cobalt);min-width:56px;}
+.ct-vl{font-size:0.8rem;letter-spacing:0.06em;color:#5C6080;text-decoration:none;transition:color 0.15s;}
 .ct-vl:hover{color:var(--pink);}
 
-.f-ey{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cobalt);margin-bottom:2rem;}
 .fg{margin-bottom:1.1rem;}
-.fl{display:block;font-size:0.48rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(59,75,140,0.55);margin-bottom:0.35rem;}
+.fl{display:block;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--cobalt);margin-bottom:0.35rem;}
 .fi,.fsl,.fta{
   width:100%;background:#fff;
   border:1px solid rgba(59,75,140,0.2);
   padding:0.7rem 0.85rem;font-family:'IBM Plex Mono',monospace;
-  font-size:0.78rem;font-weight:300;color:#1E2035;
+  font-size:0.85rem;font-weight:300;color:#1E2035;
   outline:none;transition:border-color 0.15s;appearance:none;
 }
-.fi:focus,.fsl:focus,.fta:focus{border-color:var(--cobalt-lt);}
-.fi::placeholder,.fta::placeholder{color:rgba(59,75,140,0.3);}
+.fi:focus,.fsl:focus,.fta:focus{border-color:var(--cobalt);outline:2px solid var(--cobalt-lt);outline-offset:1px;}
+.fi::placeholder,.fta::placeholder{color:rgba(59,75,140,0.55);}
 .fta{resize:vertical;min-height:84px;}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
 .fsb{
   font-family:'IBM Plex Mono',monospace;
-  font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
   color:#fff;background:var(--pink);
   border:1px solid var(--pink);padding:0.9rem 0;width:100%;
   cursor:pointer;margin-top:0.5rem;transition:all 0.15s;
 }
 .fsb:hover{background:#fff;color:var(--pink);}
-.fsb:hover{background:var(--pink);color:#fff;}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;}
 
 /* FOOTER */
 footer{
@@ -418,15 +306,14 @@ footer{
 .ft-logo{
   font-family:'Barlow Condensed',sans-serif;
   font-size:0.9rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;
-  color:rgba(30,32,53,0.45);
+  color:var(--dust);
 }
 .ft-links{display:flex;gap:2rem;}
 .ft-links a{
-  font-size:0.48rem;letter-spacing:0.14em;text-transform:uppercase;
-  color:rgba(30,32,53,0.4);text-decoration:none;transition:color 0.15s;
+  font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--dust);text-decoration:none;transition:color 0.15s;
 }
 .ft-links a:hover{color:var(--cobalt);}
-.ft-copy{font-size:0.46rem;letter-spacing:0.1em;color:rgba(30,32,53,0.3);}
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -435,6 +322,13 @@ h1{animation-delay:0.22s}
 .hero-sub{animation-delay:0.38s}
 .hero-btns{animation-delay:0.5s}
 
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+  .hero-content>*{opacity:1;}
+}
+
 /* MOBILE */
 @media(max-width:800px){
   nav{padding:0 1.2rem;}
@@ -442,20 +336,21 @@ h1{animation-delay:0.22s}
   #hero{padding:calc(52px + 2vh) 1.2rem 3vh;}
   .hero-content{flex-direction:column;align-items:center;text-align:center;gap:1.2rem;}
   .hero-btns{flex-wrap:wrap;justify-content:center;}
-  .dr{display:none;}
   .sec{padding:4rem 1.2rem;}
   .about-grid,.sv-grid,.at-grid,#booking{grid-template-columns:1fr;}
   .fr{grid-template-columns:1fr;}
   .sv-feats{grid-template-columns:1fr;}
   .bk-l{border-right:none;border-bottom:1px solid rgba(59,75,140,0.18);}
+  .bk-l,.bk-r{padding:3.5rem 1.2rem;}
   footer{flex-direction:column;gap:1rem;text-align:center;}
+  .ft-links{flex-wrap:wrap;justify-content:center;gap:0.75rem 1.25rem;}
 }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Main">
   <a href="#hero" class="nav-logo">
     <span class="nav-logo-text">X<span>Coaching</span></span>
   </a>
@@ -473,7 +368,7 @@ h1{animation-delay:0.22s}
   <h1>Elite Distance Coaching</h1>
 
   <div class="hero-photo">
-    <div class="hero-art"><img src="logo.png" alt="X Coaching"></div>
+    <div class="hero-art"><img src="logo.png" alt="Pixel-art illustration of two runners passing a relay baton"></div>
   </div>
 
   <div class="hero-content">
@@ -584,36 +479,38 @@ h1{animation-delay:0.22s}
 </section>
 
 <!-- BOOKING -->
-<div id="booking">
+<section id="booking" aria-labelledby="booking-title">
   <div class="bk-l">
-    <h2 class="bk-ttl">Book Your<br>Free Consult</h2>
+    <h2 class="bk-ttl" id="booking-title">Book Your<br>Free Consult</h2>
     <p class="bk-sub">Book a 30-minute call to discuss training history, goals, and fit. Fill out the intake form and I'll be in touch within 48 hours.</p>
     <div class="ct-rw"><span class="ct-tp">Email</span><a href="mailto:xianshively@gmail.com" class="ct-vl">xianshively@gmail.com</a></div>
     <div class="ct-rw"><span class="ct-tp">Phone</span><a href="tel:8189199869" class="ct-vl">(818) 919-9869</a></div>
-    <div class="ct-rw"><span class="ct-tp">IG</span><a href="https://instagram.com/xian_shiv" target="_blank" class="ct-vl">@xian_shiv</a></div>
+    <div class="ct-rw"><span class="ct-tp">IG</span><a href="https://instagram.com/xian_shiv" target="_blank" rel="noopener" class="ct-vl">@xian_shiv</a></div>
   </div>
-  <div class="bk-r">
+  <form class="bk-r" id="intake-form" onsubmit="submitIntakeForm(event)">
     <div class="fg fr">
-      <div><label class="fl">First Name</label><input id="if-first" type="text" class="fi" placeholder="Alex"></div>
-      <div><label class="fl">Last Name</label><input id="if-last" type="text" class="fi" placeholder="Rivera"></div>
+      <div><label class="fl" for="if-first">First Name</label><input id="if-first" name="first" type="text" class="fi" placeholder="Alex" autocomplete="given-name" required></div>
+      <div><label class="fl" for="if-last">Last Name</label><input id="if-last" name="last" type="text" class="fi" placeholder="Rivera" autocomplete="family-name" required></div>
     </div>
-    <div class="fg"><label class="fl">Email</label><input id="if-email" type="email" class="fi" placeholder="alex@email.com"></div>
+    <div class="fg"><label class="fl" for="if-email">Email</label><input id="if-email" name="email" type="email" class="fi" placeholder="alex@email.com" autocomplete="email" required></div>
     <div class="fg">
-      <label class="fl">Primary Event</label>
-      <select id="if-event" class="fsl fi">
-        <option disabled selected>Select your event</option>
+      <label class="fl" for="if-event">Primary Event</label>
+      <select id="if-event" name="event" class="fsl fi">
+        <option value="" disabled selected>Select your event</option>
         <option>800m</option><option>1500m / Mile</option><option>3000m / 2 Mile</option>
         <option>5K</option><option>10K</option><option>Half Marathon</option><option>Marathon</option>
       </select>
     </div>
-    <div class="fg"><label class="fl">Current PRs</label><input id="if-prs" type="text" class="fi" placeholder="e.g. Mile: 4:12, 5K: 14:45"></div>
-    <div class="fg"><label class="fl">Your Goals</label><textarea id="if-goals" class="fta" placeholder="What are you training for?"></textarea></div>
-    <div class="fg"><label class="fl">Anything else?</label><textarea id="if-other" class="fta" placeholder="Questions, injury history, context..."></textarea></div>
-    <button class="fsb" onclick="submitIntakeForm()">Submit Intake Form →</button>
-  </div>
+    <div class="fg"><label class="fl" for="if-prs">Current PRs</label><input id="if-prs" name="prs" type="text" class="fi" placeholder="e.g. Mile: 4:12, 5K: 14:45"></div>
+    <div class="fg"><label class="fl" for="if-goals">Your Goals</label><textarea id="if-goals" name="goals" class="fta" placeholder="What are you training for?"></textarea></div>
+    <div class="fg"><label class="fl" for="if-other">Anything else?</label><textarea id="if-other" name="other" class="fta" placeholder="Questions, injury history, context..."></textarea></div>
+    <button type="submit" class="fsb">Submit Intake Form →</button>
+  </form>
 
   <script>
-  function submitIntakeForm() {
+  function submitIntakeForm(e) {
+    e.preventDefault();
+    // the browser has already checked the required fields and the email format
     var first  = document.getElementById('if-first').value.trim();
     var last   = document.getElementById('if-last').value.trim();
     var email  = document.getElementById('if-email').value.trim();
@@ -621,11 +518,6 @@ h1{animation-delay:0.22s}
     var prs    = document.getElementById('if-prs').value.trim();
     var goals  = document.getElementById('if-goals').value.trim();
     var other  = document.getElementById('if-other').value.trim();
-
-    if (!first || !last || !email) {
-      alert('Please fill in your name and email before submitting.');
-      return;
-    }
 
     var subject = 'Coaching Intake — ' + first + ' ' + last;
     var body =
@@ -641,15 +533,15 @@ h1{animation-delay:0.22s}
       + '&body=' + encodeURIComponent(body);
   }
   </script>
-</div>
+</section>
 
 <!-- FOOTER -->
 <footer>
-  <span class="ft-logo">X Coaching</span>
+  <span class="ft-logo">XCoaching</span>
   <div class="ft-links">
     <a href="#about">About</a><a href="#services">Services</a>
-    <a href="#athletes">Athletes</a><a href="#booking">Contact</a>
-    <a href="https://instagram.com/xian_shiv" target="_blank">@xian_shiv</a>
+    <a href="#athletes">Testimonials</a><a href="#booking">Contact</a>
+    <a href="https://instagram.com/xian_shiv" target="_blank" rel="noopener">@xian_shiv</a>
   </div>
 </footer>
 
@@ -678,10 +570,13 @@ h1{animation-delay:0.22s}
 </style>
 
 <script>
-/* ── Bidirectional scroll reveal ── */
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── Bidirectional scroll reveal (off when reduced motion is on) ── */
 (function () {
+  if (reduceMotion) return;
   var targets = document.querySelectorAll(
-    '.sec-hd, .bio, .at-tbl, .dt, .sv-main, .at-cd, .bk-l, .bk-r, .about-photo, .sv-intro'
+    '.sec-hd, .bio, .at-tbl, .dt, .sv-main, .at-cd, .bk-l, .bk-r, .about-photo'
   );
   targets.forEach(function (el) { el.classList.add('reveal'); });
 
@@ -698,15 +593,32 @@ h1{animation-delay:0.22s}
   targets.forEach(function (el) { io.observe(el); });
 })();
 
-/* ── Hero parallax (light) ── */
+/* ── Hero: pink spotlight follows the pointer (mouse, pen, or touch), plus light parallax ── */
 (function () {
   var heroImg = document.querySelector('.hero-art');
   if (!heroImg) return;
-  heroImg.addEventListener('mousemove', function (e) {
+  var offTimer;
+  function track(e) {
     var b = heroImg.getBoundingClientRect();
     heroImg.style.setProperty('--mx', (e.clientX - b.left) + 'px');
     heroImg.style.setProperty('--my', (e.clientY - b.top) + 'px');
+  }
+  heroImg.addEventListener('pointermove', track);
+  heroImg.addEventListener('pointerdown', function (e) {
+    track(e);
+    if (e.pointerType !== 'mouse') {
+      clearTimeout(offTimer);
+      heroImg.classList.add('on');
+    }
   });
+  ['pointerup', 'pointercancel'].forEach(function (type) {
+    heroImg.addEventListener(type, function (e) {
+      if (e.pointerType === 'mouse') return;
+      clearTimeout(offTimer);
+      offTimer = setTimeout(function () { heroImg.classList.remove('on'); }, 700);
+    });
+  });
+  if (reduceMotion) return;
   window.addEventListener('scroll', function () {
     heroImg.style.transform = 'translateY(' + (window.scrollY * 0.28) + 'px)';
   }, { passive: true });
@@ -728,7 +640,7 @@ h1{animation-delay:0.22s}
   }
 
   var cells = document.querySelectorAll('.dt-tm');
-  if (!cells.length) return;
+  if (!cells.length || reduceMotion) return;
 
   var finals = Array.prototype.map.call(cells, function (el) {
     var raw = el.textContent.trim();
@@ -767,4 +679,5 @@ h1{animation-delay:0.22s}
 })();
 </script>
 
+</body>
 </html>
