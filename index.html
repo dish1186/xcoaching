@@ -74,21 +74,22 @@ nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)
   padding:calc(52px + 2.5vh) 2.5rem 3.5vh;
   gap:1.5vh;
 }
-.hero-photo{flex:1;min-height:0;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;}
-.hero-art{position:relative;height:100%;max-width:100%;}
+.hero-photo{flex:1;min-height:0;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;container-type:size;}
+/* the box is exactly the picture's size (2936 x 2000), so the pink layer has no empty bands to spill into */
+.hero-art{position:relative;aspect-ratio:2936/2000;width:min(100cqw,calc(100cqh * 2936 / 2000));}
 .hero-photo img{
-  height:100%;width:auto;max-width:100%;object-fit:contain;
+  width:100%;height:100%;object-fit:contain;
   display:block;image-rendering:pixelated;
 }
 /* pink pixels near the mouse: a pink layer cut to the image's own pixels,
    then to a soft circle that follows the cursor */
 .hero-art{--mx:-999px;--my:-999px;--r:110px;}
 .hero-art::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
+  content:'';position:absolute;inset:1px;pointer-events:none;
   background:var(--pink);
   -webkit-mask-image:url(logo.png),radial-gradient(circle var(--r) at var(--mx) var(--my),#000 45%,transparent 100%);
           mask-image:url(logo.png),radial-gradient(circle var(--r) at var(--mx) var(--my),#000 45%,transparent 100%);
-  -webkit-mask-size:contain,100% 100%;mask-size:contain,100% 100%;
+  -webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%;
   -webkit-mask-position:center;mask-position:center;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-composite:source-in;mask-composite:intersect;
