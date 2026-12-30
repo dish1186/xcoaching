@@ -59,6 +59,12 @@ nav{
   border:1px solid var(--pink);transition:all 0.15s;
 }
 .nav-cta:hover{background:#1E2035;border-color:#1E2035;color:#fff;}
+.nav-right{display:flex;align-items:center;gap:0.75rem;}
+.nav-toggle{display:none;width:40px;height:36px;padding:0;background:none;border:1px solid rgba(59,75,140,0.3);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;}
+.nav-toggle span{display:block;width:18px;height:2px;background:#1E2035;transition:transform 0.2s,opacity 0.2s;}
+nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+nav.open .nav-toggle span:nth-child(2){opacity:0;}
+nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 
 /* HERO */
 #hero{
@@ -332,7 +338,11 @@ h1{animation-delay:0.22s}
 /* MOBILE */
 @media(max-width:800px){
   nav{padding:0 1.2rem;}
-  .nav-links{display:none;}
+  .nav-toggle{display:flex;}
+  .nav-links{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:0;background:#F4F1EB;border-bottom:1px solid rgba(59,75,140,0.15);padding:0.5rem 1.2rem 1rem;}
+  nav.open .nav-links{display:flex;}
+  .nav-links a{display:block;padding:0.9rem 0;font-size:0.8rem;border-bottom:1px solid rgba(59,75,140,0.1);}
+  .nav-links li:last-child a{border-bottom:0;}
   #hero{padding:calc(52px + 2vh) 1.2rem 3vh;}
   .hero-content{flex-direction:column;align-items:center;text-align:center;gap:1.2rem;}
   .hero-btns{flex-wrap:wrap;justify-content:center;}
@@ -354,13 +364,16 @@ h1{animation-delay:0.22s}
   <a href="#hero" class="nav-logo">
     <span class="nav-logo-text">X<span>Coaching</span></span>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-menu">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#athletes">Testimonials</a></li>
     <li><a href="#booking">Contact</a></li>
   </ul>
-  <a href="#booking" class="nav-cta">Free Consult</a>
+  <div class="nav-right">
+    <a href="#booking" class="nav-cta">Free Consult</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -564,12 +577,41 @@ h1{animation-delay:0.22s}
   filter: grayscale(1) contrast(1.1) brightness(1.0);
   transition: filter 0.55s ease;
 }
-.about-photo:hover img {
+.about-photo:hover img,
+.about-photo.on img {
   filter: grayscale(0) contrast(1.1) brightness(1.0);
 }
 </style>
 
 <script>
+/* ── Mobile menu: the toggle opens the links; a link tap or Escape closes it ── */
+(function () {
+  var nav = document.querySelector('nav');
+  var btn = document.querySelector('.nav-toggle');
+  if (!nav || !btn) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.nav-links a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+  });
+})();
+
+/* ── About photo: on touch screens a tap toggles the colour (mouse keeps hover) ── */
+(function () {
+  var photo = document.querySelector('.about-photo');
+  if (!photo) return;
+  photo.addEventListener('pointerup', function (e) {
+    if (e.pointerType !== 'mouse') photo.classList.toggle('on');
+  });
+})();
+
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── Bidirectional scroll reveal (off when reduced motion is on) ── */
